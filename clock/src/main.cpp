@@ -1,15 +1,18 @@
 
 #include "clockController.h"
-#include "wifidebug.h"
+#include "server.h"
+#include <optional>
 
+ClockServer *clockServer;
+ClockController *controller;
 void setup()
 {
-    // initServer();
-    pinSetup();
+    clockServer = new ClockServer();
+    controller = &ClockController::getInstance();
 }
 
 void loop()
 {
-    // serve();
-    cycleSegment();
+    clockServer->serve();
+    // cycleSegment(*controller);
 }

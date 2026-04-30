@@ -1,8 +1,6 @@
 #include "clockController.h"
 
-ClockController
-
-void pinSetup()
+void ClockController::pinSetup()
 {
     pinMode(CLK, OUTPUT);
     pinMode(SDI, OUTPUT);
@@ -14,7 +12,21 @@ void pinSetup()
     digitalWrite(OE, LOW);
 }
 
-void writeBytes(const uint8_t *bytesData, int n)
+void ClockController::setTime(int hours, int minutes, int seconds)
+{
+    uint8_t buffer[6] = {1, 1, 1, 1, 1, 1};
+
+    // buffer[0] = numbers[seconds % 10];
+    // buffer[1] = numbers[seconds / 10];
+    // buffer[2] = numbers[minutes % 10];
+    // buffer[3] = numbers[minutes / 10];
+    // buffer[4] = numbers[hours % 10];
+    // buffer[5] = numbers[hours / 10];
+
+    this->writeBytes(buffer, 6);
+}
+
+void ClockController::writeBytes(const uint8_t *bytesData, int n)
 {
     // data[n - 1] is the most significant digit
     // we write start with the most significant byte
@@ -39,7 +51,7 @@ void writeBytes(const uint8_t *bytesData, int n)
     digitalWrite(LE, LOW);
 }
 
-void cycleSegment()
+void cycleSegment(ClockController &controller)
 {
 
     static int digitIdx = 0;
@@ -62,7 +74,7 @@ void cycleSegment()
     buffer[digitIdx] = numbers[segIdx];
     segIdx += 1;
 
-    writeBytes(buffer, 6);
+    controller.writeBytes(buffer, 6);
 
     delay(CYCLE_TIME);
 }

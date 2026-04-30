@@ -21,15 +21,31 @@ constexpr uint8_t numbers[9] = {
 constexpr int REFRESH_FREQ = 2;
 constexpr int CYCLE_TIME = 1000 / REFRESH_FREQ; // in ms
 
-class ClockController{
-
-    protected:
+class ClockController
+{
+protected:
     // clock shift reg buffer
     uint8_t buffer[6] = {};
     // constructor
-    ClockController();
+    ClockController()
+    {
+        pinSetup();
+    };
+
+public:
+    ClockController(const ClockController &) = delete;
+    ClockController &operator=(const ClockController &) = delete;
+
+    static ClockController &getInstance()
+    {
+        static ClockController instance;
+        return instance;
+    }
+
+    void setTime(int hours, int minutes, int seconds);
+
+    void writeBytes(const uint8_t *bytesData, int n);
+    void pinSetup();
 };
 
-void pinSetup();
-void writeBytes(const uint8_t *bytesData, int n);
-void cycleSegment();
+void cycleSegment(ClockController &controller);
