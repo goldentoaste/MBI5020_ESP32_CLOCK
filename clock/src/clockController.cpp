@@ -28,10 +28,10 @@ void ClockController::setTime(int hours, int minutes, int seconds)
 
 void ClockController::writeBytes(const uint8_t *bytesData, int n)
 {
-    // data[n - 1] is the most significant digit
+    // data[0] is the most significant digit
     // we write start with the most significant byte
 
-    for (int i = n - 1; i > -1; i--)
+    for (int i = 0; i < n; i++)
     {
         const uint8_t byte = bytesData[i];
         for (int b = 7; b > -1; b--)

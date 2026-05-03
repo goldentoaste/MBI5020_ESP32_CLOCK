@@ -1,6 +1,32 @@
 #pragma once
 #include "Arduino.h"
 
+/*
+even digits
+.--6--.
+|     |
+5     7
+|     |
+.--4--.
+|     |
+3     2
+|     |
+.--2--.
+1 : lower light
+
+odd digits
+.--3--.
+|     |
+2     4
+|     |
+.--1--.
+|     |
+8     6
+|     |
+.--7--.
+5: higher light
+*/
+
 constexpr int CLK = 18;
 constexpr int SDI = 19;
 constexpr int LE = 21;

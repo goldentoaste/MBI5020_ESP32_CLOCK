@@ -19,6 +19,7 @@ ClockServer::ClockServer()
 
 void ClockServer::healthCheck()
 {
+    Serial.println("Health check endpoint.");
     // A minimal HTML page
     String html = "<html><body>";
     html += "<h1>ESP32 Clock Connection: OK</h1>";
@@ -39,7 +40,8 @@ void ClockServer::handleTimeUpdate()
 
     String rawBody = server.arg("plain");
     uint8_t bytes[6]; // only read first 6 bytes and treat them as hours, minutes, seconds, in reverse
-    memcpy(bytes, rawBody.c_str(), 6);
+
+    sscanf(rawBody.c_str(), "%hhu,%hhu,%hhu,%hhu,%hhu,%hhu", &bytes[0], &bytes[1], &bytes[2], &bytes[3], &bytes[4], &bytes[5]);
 
     String res = "";
     for (int i = 0; i < 6; i++)
@@ -62,6 +64,11 @@ void ClockServer::initEndpoints()
     // Define the Web Server routes
     server.on("/health", [this]()
               { this->healthCheck(); });
+
+    server.on("/update", HTTP_OPTIONS, []()
+              {
+                  server.send(204); // 204 No Content is standard for preflight responses
+              });
 
     server.on("/update", HTTP_POST, [this]()
               { this->handleTimeUpdate(); });

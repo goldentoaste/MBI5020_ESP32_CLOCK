@@ -2,21 +2,17 @@
     import { sendClockBuffer } from "$lib/api/clock";
     import ByteEdit from "$lib/components/ByteEdit.svelte";
     import { createDelayedCall } from "$lib/utils";
-    import { tick } from "svelte";
 
     let digits = $state([0, 0, 0, 0, 0, 0]);
     let logs: string[] = $state([]);
 
     let updateClock = createDelayedCall(() => {
-        let bytes = new Uint8Array(digits);
-        let buffer = bytes.buffer;
-
         logs.push(
-            `Sending buffer: ${Array.from(bytes)
+            `Sending buffer: ${Array.from(digits)
                 .map((b) => b.toString(16).padStart(2, "0"))
                 .join(" ")}`,
         );
-        sendClockBuffer(buffer)
+        sendClockBuffer(digits)
             .then(async (res) => {
                 logs.push(`Buffer sent successfully, res: ${await res.text()}`);
             })
