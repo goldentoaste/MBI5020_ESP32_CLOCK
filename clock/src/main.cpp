@@ -8,7 +8,7 @@ ClockController *controller;
 void setup()
 {
     clockServer = new ClockServer();
-    controller = &ClockController::getInstance();
+    // controller = &ClockController::getInstance();
 }
 
 void loop()
